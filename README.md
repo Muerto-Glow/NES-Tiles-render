@@ -1,3 +1,4 @@
 
 NES Tiles render Made with CV Basic Compiler (with a lil bit of AI)
-source code in the file scetion
+
+The source code in the 'Source code' file. Just copy and paste it.
