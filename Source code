@@ -1,0 +1,37 @@
+' Define an 8x8 custom tile in CHR-ROM bank 0 at pattern slot 128
+' (Slots 32-127 are reserved by CVBasic for the default ASCII font)
+'
+
+PRINT AT 66,"HELLO WORLD!"
+
+CHRROM 0 
+
+CHRROM PATTERN 128
+
+my_tile:
+    BITMAP "11111111"
+    BITMAP "12222221"
+    BITMAP "12333321"
+    BITMAP "12300321"
+    BITMAP "12300321"
+    BITMAP "12333321"
+    BITMAP "12222221"
+    BITMAP "11111111"
+
+' Wait for vertical blanking before updating the NES palette
+WAIT
+
+' Set Background Palette 0 (registers 0 to 3) using NES color codes
+PALETTE 0, $22  ' Universal background color (Black)
+PALETTE 1, $16  ' Color 1 (Red)
+PALETTE 2, $27  ' Color 2 (Orange)
+PALETTE 3, $30  ' Color 3 (White)
+
+' Draw the tile on the 32x30 NES screen grid
+' Position = (Y * 38) + X  ->  Row 10, Column 15 = (10 * 32) + 15 = 335
+PRINT AT 335, CHR$(128)
+
+' Main infinite loop to keep the frame active
+WHILE 1
+    WAIT
+WEND
